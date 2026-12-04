@@ -1,0 +1,12 @@
+/*
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/tests/
+!/extension/
+/extension/*
+!/extension/code/
+
+__pycache__/
+*.pyc
+.pytest_cache/

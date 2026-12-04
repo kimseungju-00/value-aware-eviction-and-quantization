@@ -1,0 +1,10 @@
+torch==2.11.0
+transformers==5.2.0
+kvpress==0.5.4
+hqq==0.2.8.post1
+flash-attn==2.8.3
+numpy==2.2.6
+huggingface_hub==1.30.0
+rouge==1.0.1
+fuzzywuzzy==0.18.0
+pytest>=8
