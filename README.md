@@ -1,7 +1,7 @@
-# 축출과 양자화를 결합한 KV 캐시 압축: value 반영 축출의 효과 (재현 코드)
+# 축출과 양자화를 결합한 KV 캐시 압축: value 반영 축출의 효과
 
 같은 KV 캐시 메모리에서 토큰 축출과 양자화를 결합할 때, 축출 방법(CriticalKV, PyramidKV, SnapKV)과
-정밀도(bf16, 8, 4, 2비트)에 따라 장문맥 정확도가 어떻게 달라지는지 분석한 학위논문의 실험 재현 코드입니다.
+정밀도(bf16, 8, 4, 2비트)에 따라 장문맥 정확도가 어떻게 달라지는지 분석한 코드입니다.
 
 ## 실험 설정
 
@@ -27,7 +27,7 @@ pytest tests
 `--model`을 `mistralai/Mistral-7B-Instruct-v0.3`, `meta-llama/Llama-3.1-8B-Instruct`, `Qwen/Qwen3-8B`로 바꿔 세 모델에 반복합니다.
 `E=extension/code/experiments`로 두고 실행합니다.
 
-## 1. 동일 메모리 정확도 (제Ⅳ장)
+## 1. 동일 메모리 정확도
 
 | 결과 | 명령 |
 |---|---|
@@ -39,14 +39,14 @@ pytest tests
 | Qwen3-8B 비압축 | `python $E/exp_thesis_gapfill.py --model Qwen/Qwen3-8B --rows FullKV --tag e2` |
 | SnapKV 네 동작점 (차이의 분해) | `python $E/exp_thesis_gapfill.py --model M --rows R --tag R --outdir extension/results/thesis_snapkv_v1` (R = `SnapKV_bf16`, `SnapKV_hqq8bit`, `SnapKV_hqq4bit`, `SnapKV_hqq2bit`) |
 
-## 2. 메모리와 지연시간 (제Ⅳ장)
+## 2. 메모리와 지연시간
 
 | 결과 | 명령 |
 |---|---|
 | KV 메모리, TTFT, TPOT (8,000 토큰) | `python $E/exp_thesis_latency_memory.py --model M` |
 | 디코딩 컴파일 설정의 정확도 (8비트, 4비트) | `python $E/quant_compile_confirm.py --model M`, `python $E/quant_compile_confirm_4bit.py --model M` |
 
-## 3. 원인 분석 (제Ⅴ장)
+## 3. 원인 분석
 
 | 결과 | 명령 |
 |---|---|
